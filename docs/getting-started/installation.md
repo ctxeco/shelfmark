@@ -16,7 +16,7 @@ non-negotiable, and what the build and the gates actually run.
 
 | Requirement | Version | Why |
 | --- | --- | --- |
-| Node.js | `>= 20` — every `package.json` declares `"engines": { "node": ">=20" }`; `.nvmrc` pins `20`; CI runs the matrix on **20 and 22** | ESM, `node:` builtins, and the Temporal SDK's floor |
+| Node.js | Packages declare `>= 20`; the workspace and demo require `^20.19.0 \|\| >=22.12.0` (the demo's `@fastify/static` pulls in ESM-only dependencies loaded through `require(esm)`); `.nvmrc` pins supported Node `24.23.0`; CI tests **20, 22 and 24.23.0** | ESM, `node:` builtins, and the Temporal SDK's floor. Node 20 is end-of-life; use Node 24. |
 | pnpm | `10.34.5` — pinned by the root `"packageManager"` field | workspace protocol (`workspace:*`) between the packages |
 | MongoDB | reachable instance | the connector-private store: connections, consent records, map runs, candidates, suggestions, selections, ingest runs |
 | Temporal server | reachable frontend (gRPC, `:7233` by default) | `@shelfmark/workflows` is Temporal — the map walk and selective ingest are workflows, not request handlers |
@@ -38,14 +38,14 @@ nothing running — see [running the demo](running-the-demo.md).
 > **host** supplies (`@shelfmark/workflows` declares `@temporalio/worker` only
 > as a devDependency; the demo depends on it directly) — is a **native Rust
 > module linked against glibc**. On a musl-based image it fails at `require`
-> time. Use `node:20-slim` (Debian), **never** `node:20-alpine`.
+> time. Use `node:24-slim` (Debian), **never** `node:24-alpine`.
 
 This is why the demo's `Dockerfile` says, in the file itself:
 
 ```dockerfile
-# node:20-slim, NEVER alpine: @temporalio/core-bridge is a native (Rust)
+# node:24-slim, NEVER alpine: @temporalio/core-bridge is a native (Rust)
 # module linked against glibc; musl-based images fail at require time.
-FROM node:20-slim
+FROM node:24.23.0-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f
 ```
 
 The failure mode is worth naming because it does not look like a libc problem:
@@ -57,7 +57,7 @@ The constraint only binds processes that host a **Temporal worker**. A process
 that only registers the Fastify plugin (`@shelfmark/api`) pulls in
 `@temporalio/client`, which is pure JavaScript. If you split the API server and
 the worker into different images, only the worker image needs glibc — but
-keeping both on `node:20-slim` costs nothing and removes a trap.
+keeping both on `node:24-slim` costs nothing and removes a trap.
 
 ## Install from the repository
 

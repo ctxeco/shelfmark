@@ -18,10 +18,10 @@ give you.
 > file, a single-node Mongo, bind-mounted data) and is not a starting point
 > for production.
 
-## Node 20 on glibc — never alpine
+## Node 24 on glibc — never alpine
 
 ```
-node:20-slim, NEVER alpine: @temporalio/core-bridge is a native (Rust)
+node:24-slim, NEVER alpine: @temporalio/core-bridge is a native (Rust)
 module linked against glibc; musl-based images fail at require time.
 ```
 
@@ -32,8 +32,9 @@ time or at deploy time — it fails when the worker process first `require`s it,
 which is to say in production, at start, with a linker error rather than
 anything that names the real problem.
 
-`engines.node` is `>=20` across every package and `.nvmrc` pins `20`. Both
-processes — the API and the worker — should run the same runtime.
+`engines.node` is `>=20` across every package, but Node 20 is end-of-life;
+`.nvmrc` pins the supported Node 24 runtime. Both processes — the API and
+the worker — should run the same runtime.
 
 ## The components
 

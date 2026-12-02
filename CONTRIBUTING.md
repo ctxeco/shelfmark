@@ -58,6 +58,7 @@ unresolvable, which defeats the entire mechanism.
 - New packages: `"license": "Apache-2.0"` in package.json; `"private": true`
   only in `demo/`.
 - Changesets, fixed version group: `pnpm changeset` with your PR.
-- Node ≥ 20 is the package compatibility floor; use the supported Node 24
+- Node ≥ 20 is the package compatibility floor; the workspace and demo need
+  `^20.19.0 || >=22.12.0` (`require(esm)`). Use the supported Node 24
   runtime pinned in `.nvmrc`. The workflows package requires glibc at runtime
   (`@temporalio/core-bridge`): use `node:24-slim`, never alpine.

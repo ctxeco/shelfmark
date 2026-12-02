@@ -16,7 +16,7 @@ non-negotiable, and what the build and the gates actually run.
 
 | Requirement | Version | Why |
 | --- | --- | --- |
-| Node.js | `>= 20` compatibility floor; `.nvmrc` pins supported Node `24.23.0`; CI tests **20, 22 and 24.23.0** | ESM, `node:` builtins, and the Temporal SDK's floor. Node 20 is end-of-life; use Node 24. |
+| Node.js | Packages declare `>= 20`; the workspace and demo require `^20.19.0 \|\| >=22.12.0` (the demo's `@fastify/static` pulls in ESM-only dependencies loaded through `require(esm)`); `.nvmrc` pins supported Node `24.23.0`; CI tests **20, 22 and 24.23.0** | ESM, `node:` builtins, and the Temporal SDK's floor. Node 20 is end-of-life; use Node 24. |
 | pnpm | `10.34.5` — pinned by the root `"packageManager"` field | workspace protocol (`workspace:*`) between the packages |
 | MongoDB | reachable instance | the connector-private store: connections, consent records, map runs, candidates, suggestions, selections, ingest runs |
 | Temporal server | reachable frontend (gRPC, `:7233` by default) | `@shelfmark/workflows` is Temporal — the map walk and selective ingest are workflows, not request handlers |

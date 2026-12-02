@@ -309,7 +309,7 @@ Notes that will save you a debugging session:
   the same code so policy and sink cannot disagree.
 - **The worker needs its own Mongo connection and its own
   `ensureStoreIndexes`.** It writes run records and reads the candidate spool.
-- **Node 20 on glibc, never alpine** — `@temporalio/core-bridge` is a native
+- **Node 24 on glibc, never alpine** — `@temporalio/core-bridge` is a native
   module. See [Deployment](deployment.md).
 
 ## The narration stream and your proxy

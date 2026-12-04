@@ -8,7 +8,7 @@
 // corpus that pretends it read a spreadsheet is worse than one that says
 // it cannot.
 import mammoth from 'mammoth';
-import pdfParse from 'pdf-parse/lib/pdf-parse.js';
+import { PDFParse } from 'pdf-parse';
 
 const DOCX_MIME = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
 
@@ -26,16 +26,14 @@ export type ExtractResult = { ok: true; text: string } | { ok: false; error: str
 export async function extractText(mimetype: string, content: Buffer): Promise<ExtractResult> {
   try {
     if (mimetype === 'application/pdf') {
-      // A plain Uint8Array copy, never the Buffer itself. The pdf.js bundled
-      // in pdf-parse clones its input with `new value.constructor(value)` —
-      // for a Buffer, a copy into Node's shared allocation pool, i.e. a view
-      // part-way into a larger ArrayBuffer — then builds sub-streams from
-      // `bytes.buffer`, dropping the byteOffset. Wherever that copy lands
-      // mid-pool a valid PDF parses as garbage ("bad XRef entry"), and where
-      // it lands depends on every allocation before it: green on one machine,
-      // red on the next. A Uint8Array clones onto its own ArrayBuffer.
-      const parsed = await pdfParse(new Uint8Array(content));
-      return { ok: true, text: parsed.text };
+      // Copy out of Buffer's shared allocation pool before PDF.js uses it.
+      const parser = new PDFParse({ data: new Uint8Array(content) });
+      try {
+        const parsed = await parser.getText();
+        return { ok: true, text: parsed.text };
+      } finally {
+        await parser.destroy();
+      }
     }
     if (mimetype === DOCX_MIME) {
       const result = await mammoth.extractRawText({ buffer: content });

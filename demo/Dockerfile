@@ -4,9 +4,9 @@
 # entrypoint per service). Build context is the REPO ROOT (see
 # docker-compose.yml) because the demo consumes the workspace packages.
 #
-# node:20-slim, NEVER alpine: @temporalio/core-bridge is a native (Rust)
+# node:24-slim, NEVER alpine: @temporalio/core-bridge is a native (Rust)
 # module linked against glibc; musl-based images fail at require time.
-FROM node:20-slim
+FROM node:24.23.0-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f
 
 RUN corepack enable
 WORKDIR /app

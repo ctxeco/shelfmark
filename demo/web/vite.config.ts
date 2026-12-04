@@ -10,10 +10,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import react from '@vitejs/plugin-react';
 import autoprefixer from 'autoprefixer';
-import tailwindcss from 'tailwindcss';
+import tailwindcss from '@tailwindcss/postcss';
 import { defineConfig } from 'vite';
-import type { Config as TailwindConfig } from 'tailwindcss';
-import shelfmarkPreset from '@shelfmark/ui/tailwind-preset';
 
 const webRoot = path.dirname(fileURLToPath(import.meta.url));
 
@@ -26,19 +24,7 @@ export default defineConfig({
   css: {
     postcss: {
       plugins: [
-        tailwindcss({
-          // The preset's darkMode tuple is typed [string, string]; Tailwind's
-          // Config wants the literal 'selector' tuple. Runtime shape is
-          // exactly what Tailwind documents — widen through unknown.
-          presets: [shelfmarkPreset as unknown as TailwindConfig],
-          content: [
-            path.join(webRoot, 'index.html'),
-            path.join(webRoot, 'src/**/*.{ts,tsx}'),
-            // The @shelfmark/ui components carry the utility classes; scan
-            // the built package so Tailwind generates what they use.
-            path.resolve(webRoot, '..', '..', 'packages', 'ui', 'dist', '**', '*.js'),
-          ],
-        }),
+        tailwindcss(),
         autoprefixer(),
       ],
     },

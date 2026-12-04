@@ -224,8 +224,9 @@ describe('GET /api/v1/connectors/microsoft/callback', () => {
     const inserted = insertOneMock.mock.calls[0][0];
     expect(inserted.tenantId).toBe('ACME-01');
     expect(inserted.provider).toBe('onedrive');
-    expect(inserted.encRefreshToken.ciphertext).toBeDefined();
-    expect(inserted.encRefreshToken.ciphertext).not.toContain('rt');
+    const { decryptToken } = await vi.importActual<typeof import('@shelfmark/core')>('@shelfmark/core');
+    expect(inserted.encRefreshToken.ciphertext).not.toBe('rt');
+    expect(decryptToken(inserted.encRefreshToken)).toBe('rt');
   });
 
   it('400s for a tampered/expired state', async () => {

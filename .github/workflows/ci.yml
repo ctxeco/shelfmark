@@ -57,7 +57,7 @@ jobs:
 
   build-test:
     name: Build + test (Node ${{ matrix.node }})
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, arm64, ctxci-public]
     strategy:
       matrix:
         node: [20, 22, '24.23.0']

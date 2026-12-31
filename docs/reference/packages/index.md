@@ -8,7 +8,7 @@ has_children: true
 # Packages
 
 Six packages plus a runnable demo. Everything is `Apache-2.0`, ESM-first,
-`node >= 20`, published from `packages/*` as `@shelfmark/<name>`.
+`node ^22.22.2 || ^24.15.0 || >=26.0.0`, published from `packages/*` as `@shelfmark/<name>`.
 
 | Package | What it is | Runtime dependencies | Standalone? |
 | --- | --- | --- | --- |

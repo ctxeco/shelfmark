@@ -24,7 +24,7 @@
     "test": "vitest run"
   },
   "engines": {
-    "node": ">=20"
+    "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
   },
   "devDependencies": {
     "@types/node": "^26.4.1"

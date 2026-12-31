@@ -32,7 +32,7 @@ time or at deploy time — it fails when the worker process first `require`s it,
 which is to say in production, at start, with a linker error rather than
 anything that names the real problem.
 
-`engines.node` is `>=20` across every package, but Node 20 is end-of-life;
+`engines.node` is `^22.22.2 || ^24.15.0 || >=26.0.0` across the packages;
 `.nvmrc` pins the supported Node 24 runtime. Both processes — the API and
 the worker — should run the same runtime.
 

@@ -57,6 +57,7 @@ jobs:
 
   build-test:
     name: Build + test (Node ${{ matrix.node }})
+    # Shelfmark-only runner group; each job runs in an ephemeral VM.
     runs-on: [self-hosted, linux, arm64, ctxci-public]
     strategy:
       matrix:

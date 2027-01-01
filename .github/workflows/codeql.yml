@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   analyze:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, arm64, ctxci-public]
     permissions:
       contents: read
       security-events: write

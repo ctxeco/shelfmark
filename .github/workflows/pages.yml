@@ -30,6 +30,7 @@ jobs:
         with:
           path: ./_site
 
+  # Pull requests build the site but cannot deploy it.
   deploy:
     name: Deploy documentation
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
